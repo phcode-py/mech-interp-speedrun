@@ -13,4 +13,4 @@ The setup: give base model a string of numbers drawn from Normal $N(\mu, \sigma)
 
 However it also represents this structure smoothly. Plotting residual stream activations in 3-PCA shows two parabola-like curves (each point of the parabola is one point-cloud of token residual streams for one prompt) which lie in orthogonal subspaces.
 
-Additionally these embeddings predict the distrub
+Additionally these embeddings predict the distrubutions parameters: fitting a logistic model
