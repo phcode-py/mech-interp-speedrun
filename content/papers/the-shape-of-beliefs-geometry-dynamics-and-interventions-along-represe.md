@@ -7,4 +7,4 @@ added: 2026-12-18
 read_on: 2026-12-18
 ---
 
-This paper tries to identify non-linear
+This paper tries to identify non-linear "belief-gemeometry"
