@@ -639,7 +639,7 @@ function viewMap() {
     <header class="page-head">
       <div>
         <h1 class="page-title">Reading map</h1>
-        <p class="lede">${readN} of ${plural(onList.length, 'paper')} read, across ${plural(tracks.filter((t) => t.id !== '__none').length, 'track')}. Click a paper to see your notes and change its status.</p>
+        <p class="lede">${readN} of ${plural(onList.length, 'paper')} read, across ${plural(tracks.filter((t) => t.id !== '__none').length, 'track')}. ${STATIC ? 'Click a paper to read the notes.' : 'Click a paper to see your notes and change its status.'}</p>
       </div>
       <div style="display:flex;gap:10px;align-items:center">
         <div class="seg" role="group" aria-label="Layout">

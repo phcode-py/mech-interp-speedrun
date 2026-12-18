@@ -5,7 +5,8 @@
   "description": "A local lab notebook for a month of mechanistic interpretability.",
   "scripts": {
     "start": "node server.js",
-    "build": "node build.js"
+    "build": "node build.js",
+    "publish-site": "git add -A && (git commit -q -m \"Update notes\" || true) && git push"
   },
   "dependencies": {
     "katex": "^0.19.1",

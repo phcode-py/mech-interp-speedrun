@@ -28,11 +28,15 @@ Everything you write is saved as Markdown in `content/` as you type. You can als
 
 ## Publish
 
+The public site is at https://preinhardt.com/mech-interp-speedrun/ (repo: https://github.com/phcode-py/mech-interp-speedrun). To update it, run
+
 ```bash
-npm run build
+npm run publish-site
 ```
 
-writes a read-only copy of the site to `dist/`, which you can host on GitHub Pages, Netlify or Cloudflare Pages. It includes your paper notes and the activity grid. Suggested papers, to-dos and the board are left out; add `public: false` to a paper's file to keep it out.
+which commits everything and pushes; GitHub Actions then runs `npm run build` and deploys `dist/` to Pages within a minute or two. The public site is read-only and shows your paper notes and the day strip; to-dos, the board and suggested papers are left out of it. Add `public: false` to a paper's file to keep that paper off the site.
+
+The repository itself is public, so everything in `content/` (including to-dos, the board and the activity log) can be read on GitHub. `content/.trash/` stays local.
 
 ## Files
 
