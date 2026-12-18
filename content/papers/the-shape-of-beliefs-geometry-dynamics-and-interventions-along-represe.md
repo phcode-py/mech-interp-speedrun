@@ -8,4 +8,4 @@ read_on: 2026-12-18
 ---
 
 This paper tries to identify non-linear "belief-gemeometry.
-The hypothesis: Neural network activations learn to represent
+The hypothesis: LLM hidden latent states represent
