@@ -10,4 +10,4 @@ read_on: 2026-12-18
 
 this paper is not super interesting.
 
-method:
+method: hand
