@@ -1,12 +1,13 @@
 ---
 added: 2026-12-18
 title: Scaling Monosemanticity (the Golden Gate Bridge paper)
-status: read
+status: summarized
 track: features
 url: https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html
 authors: Templeton et al.
 year: 2024
 tags: ["SAE","steering"]
+read_on: 2026-12-18
 ---
 
 This paper describes a way to detect features using sparse autoencoders (SAEs). They illustrate this using the famous Golden Gate Bridge feature.
