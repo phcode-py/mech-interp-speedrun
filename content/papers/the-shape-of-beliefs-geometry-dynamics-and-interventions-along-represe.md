@@ -14,4 +14,4 @@ The setup: give base model a string of numbers drawn from Normal $N(\mu, \sigma)
 However it also represents this structure smoothly. Plotting residual stream activations in 3-PCA shows two parabola-like curves (each point of the parabola is one point-cloud of token residual streams for one prompt) which lie in orthogonal subspaces.
 
 Additionally these embeddings predict the distributions parameters: fitting a logistic model. Let $x$ be the residual stream of a relevant token, then
-$$p(\mu_j \mid x)$ is high when $\langle x, \Psi(\mu_j)\rangle$$
+$$p(\mu_j \mid x)$ is high when \langle x, \Psi(\mu_j)\rangle$$
