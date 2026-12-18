@@ -4,6 +4,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # To-dos and the board aren't part of the public site, so saving only those skips the rebuild.
+    paths-ignore:
+      - content/todos.json
+      - content/board.json
   workflow_dispatch:
 
 permissions:

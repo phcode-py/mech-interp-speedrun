@@ -4,7 +4,11 @@
 'use strict';
 (() => {
 
-const STATIC = !!window.STATIC;
+// REMOTE: the published site, signed in on this device, saving to GitHub (see remote.js).
+// STATIC: the published site for everyone else, read-only.
+const REMOTE = !!window.Remote?.enabled;
+const STATIC = !!window.STATIC && !REMOTE;
+const SAVE_HINT = REMOTE ? 'Check your connection; your edits are kept on this page until saving works.' : 'Is the server still running?';
 const KINDS = ['papers'];
 const KIND = {
   papers: { noun: 'paper', route: 'paper', home: '#/map', homeLabel: 'Reading map' },
@@ -32,6 +36,7 @@ const ICON = {
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
   moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
   settings: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
   back: '<path d="M15 18l-6-6 6-6"/>',
   ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
@@ -92,6 +97,7 @@ const S = {
 };
 
 async function api(method, url, body) {
+  if (REMOTE) return window.Remote.api(method, url, body);
   const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `Request failed (${r.status})`);
   return r.json();
@@ -227,9 +233,53 @@ function renderRail() {
     <div class="rail-foot">
       <button type="button" data-act="palette">${svg('search')}<span class="label">Search</span><kbd>⌘K</kbd></button>
       <button type="button" data-act="theme">${svg(theme === 'dark' ? 'sun' : 'moon')}<span class="label">${theme === 'dark' ? 'Light mode' : 'Dark mode'}</span></button>
-      ${STATIC ? '' : `<a href="#/settings" data-nav="settings">${svg('settings')}<span class="label">Settings</span></a>`}
+      ${STATIC ? (window.REPO ? `<button type="button" data-act="sign-in">${svg('key')}<span class="label">Sign in to edit</span></button>` : '') : `<a href="#/settings" data-nav="settings">${svg('settings')}<span class="label">Settings</span></a>`}
+      ${REMOTE ? `<p class="sync" id="sync" aria-live="polite"></p>` : ''}
     </div>`;
+  if (REMOTE) drawSync();
   markNav();
+}
+
+// Saving state on the published site: edits are committed to GitHub a few seconds after you stop.
+function drawSync() {
+  const el = $('#sync');
+  if (!el) return;
+  const st = window.Remote.status();
+  const text = { saved: 'All changes saved to GitHub', pending: 'Changes waiting to save…', saving: 'Saving to GitHub…', error: 'Couldn’t save. Retry' }[st];
+  el.className = `sync s-${st}`;
+  el.innerHTML = st === 'error' ? `<button type="button" data-act="sync-retry" title="${esc(window.Remote.error())}">${text}</button>` : esc(text);
+}
+
+function openSignIn() {
+  openDialog(`<form class="dialog-body" id="signin-form">
+    <h2>Sign in to edit</h2>
+    <p class="muted" style="margin:0 0 14px">Edits on this site are saved as commits to <a href="https://github.com/${esc(window.REPO)}" target="_blank" rel="noopener">${esc(window.REPO)}</a>, so this device needs a GitHub token that can write to that repository. You only do this once per device.</p>
+    <ol class="steps">
+      <li><a href="${esc(window.Remote.tokenUrl)}" target="_blank" rel="noopener">Create a fine-grained token on GitHub</a>.</li>
+      <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>${esc(window.REPO.split('/')[1])}</b>.</li>
+      <li>Under <b>Permissions</b>, set <b>Contents</b> to <b>Read and write</b>. Nothing else is needed.</li>
+      <li>Generate it, copy it and paste it here.</li>
+    </ol>
+    <div class="field"><label for="si-token">Token</label><input class="input" id="si-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required></div>
+    <p class="hint" style="margin:-6px 0 16px">The token stays in this browser only. It is never added to the site or the repository. Sign out in Settings to remove it.</p>
+    <p class="form-error" id="si-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button type="button" class="btn btn-quiet" data-act="close-dialog">Cancel</button><button class="btn btn-primary" type="submit">Sign in</button></div>
+  </form>`, (dlg) => {
+    const input = $('#si-token', dlg), err = $('#si-error', dlg);
+    input.focus();
+    $('#signin-form', dlg).addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('button[type="submit"]', dlg);
+      btn.disabled = true; btn.textContent = 'Checking…'; err.hidden = true;
+      try {
+        await window.Remote.signIn(input.value);
+        location.reload();
+      } catch (x) {
+        err.textContent = x.message; err.hidden = false;
+        btn.disabled = false; btn.textContent = 'Sign in';
+      }
+    });
+  });
 }
 
 function markNav() {
@@ -292,13 +342,14 @@ async function saveDoc(doc) {
     renderRail();
   } catch (e) {
     setSaveState('error', e.message);
-    toast(`Couldn’t save “${doc.meta.title}”. Is the server still running?`);
+    toast(`Couldn’t save “${doc.meta.title}”. ${SAVE_HINT}`);
   }
 }
 
 function flushSaves(keepalive = false) {
   for (const doc of S.pending.values()) {
     clearTimeout(S.saveT[key(doc)]);
+    if (keepalive && REMOTE) { saveDoc(doc); continue; }
     if (keepalive) {
       fetch(`/api/doc/${doc.kind}/${doc.slug}`, { method: 'PUT', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ meta: doc.meta, body: doc.body }) });
     } else saveDoc(doc);
@@ -310,7 +361,7 @@ let boardT;
 function saveBoard() {
   if (STATIC) return;
   clearTimeout(boardT);
-  boardT = setTimeout(() => api('PUT', '/api/board', S.data.board).catch(() => toast('Couldn’t save the board. Is the server still running?')), 350);
+  boardT = setTimeout(() => api('PUT', '/api/board', S.data.board).catch(() => toast(`Couldn’t save the board. ${SAVE_HINT}`)), 350);
   renderRail();
 }
 
@@ -524,7 +575,7 @@ let todosT;
 function saveTodos() {
   if (STATIC) return;
   clearTimeout(todosT);
-  todosT = setTimeout(() => api('PUT', '/api/todos', S.data.todos).catch(() => toast('Couldn’t save your to-dos. Is the server still running?')), 250);
+  todosT = setTimeout(() => api('PUT', '/api/todos', S.data.todos).catch(() => toast(`Couldn’t save your to-dos. ${SAVE_HINT}`)), 250);
 }
 
 function addTodo(todo) {
@@ -1053,10 +1104,14 @@ function viewSettings() {
           <button type="button" class="btn btn-sm" data-track-add>${svg('plus')}Add track</button>
         </div>
         <div><button class="btn btn-primary" type="submit">Save settings</button></div>
-        <div class="callout">
-          <p style="margin:0 0 8px"><b>Publishing.</b> Run <code>npm run build</code> to write a read-only copy of this site to <code>dist/</code>. It includes your reading notes and the activity grid. Suggested papers, to-dos, the board and any paper with <code>public: false</code> in its file stay out.</p>
+        ${REMOTE ? `<div class="callout">
+          <p style="margin:0 0 8px"><b>Editing on the website.</b> This device is signed in with a GitHub token and saves your edits as commits to <a href="https://github.com/${esc(window.REPO)}" target="_blank" rel="noopener">${esc(window.REPO)}</a>. The public version of the site updates a minute or two later. To-dos and the board stay out of the public version, but the repository itself is public.</p>
+          <p style="margin:0 0 12px">If you also edit on your laptop with <code>npm start</code>, it pulls these edits from GitHub first.</p>
+          <button type="button" class="btn btn-sm" data-act="sign-out">Sign out on this device</button>
+        </div>` : `<div class="callout">
+          <p style="margin:0 0 8px"><b>Publishing.</b> Run <code>npm run publish-site</code> to commit and push; GitHub then rebuilds the public site. It includes your reading notes and the day strip. Suggested papers, to-dos, the board and any paper with <code>public: false</code> in its file stay out.</p>
           <p style="margin:0">Everything lives as Markdown in <code>content/</code>, so you can also edit files directly and keep the folder in git.</p>
-        </div>
+        </div>`}
       </form>
     </div>`);
     const form = $('#settings-form');
@@ -1246,6 +1301,8 @@ function bindGlobal() {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     if (b.dataset.act === 'palette') openPalette();
+    if (b.dataset.act === 'sign-in') openSignIn();
+    if (b.dataset.act === 'sync-retry') window.Remote.flush().then(() => toast('Saved to GitHub')).catch((x) => toast(`Still couldn’t save: ${x.message}`));
     if (b.dataset.act === 'theme') {
       const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = t;
@@ -1283,6 +1340,13 @@ function bindGlobal() {
 
     if (act === 'new') { const b = t.closest('[data-act]'); return openNewDialog(b.dataset.kind, { track: b.dataset.track }); }
     if (act === 'close-drawer') return closeDrawer();
+    if (act === 'sign-out') {
+      try { await window.Remote.flush(); } catch { if (!confirm('Some edits haven’t been saved to GitHub yet. Sign out anyway and lose them?')) return; }
+      window.Remote.signOut();
+      location.hash = '#/';
+      location.reload();
+      return;
+    }
     if (t.closest('[data-todo-del]')) {
       const id = t.closest('[data-todo]').dataset.todo;
       S.data.todos = S.data.todos.filter((x) => x.id !== id);
@@ -1553,11 +1617,17 @@ function bindGlobal() {
   try {
     await fetchData();
   } catch (e) {
+    if (REMOTE) {
+      $('#view').innerHTML = `<div class="wrap"><h1 class="page-title">Can’t load your notes from GitHub</h1><p class="lede">${esc(e.message)}</p><p><button class="btn" onclick="location.reload()">Try again</button> <button class="btn btn-quiet" id="boot-signout">Sign out on this device</button></p></div>`;
+      $('#boot-signout').addEventListener('click', () => { window.Remote.signOut(); location.reload(); });
+      return;
+    }
     $('#view').innerHTML = `<div class="wrap"><h1 class="page-title">Can’t reach your notes</h1><p class="lede">${STATIC ? 'The file data.json is missing next to this page. Rebuild with <code>npm run build</code>.' : 'The notebook server isn’t answering. Start it with <code>npm start</code> in the project folder, then reload this page.'}</p></div>`;
     return;
   }
   renderRail();
   bindGlobal();
+  if (REMOTE) window.Remote.onStatus(drawSync);
   route();
 })();
 

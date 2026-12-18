@@ -26,15 +26,19 @@ Everything you write is saved as Markdown in `content/` as you type. You can als
 - `- [ ] step` checkboxes can be ticked in read mode.
 - Keys: `⌘K` or `/` search, `E` edit the open note, `Esc` back to reading, `⌘S` save now.
 
-## Publish
+## Publish and edit online
 
-The public site is at https://preinhardt.com/mech-interp-speedrun/ (repo: https://github.com/phcode-py/mech-interp-speedrun). To update it, run
+The public site is at https://preinhardt.com/mech-interp-speedrun/ (repo: https://github.com/phcode-py/mech-interp-speedrun). Visitors see a read-only version: paper notes and the day strip, without to-dos, the board or suggested papers. Add `public: false` to a paper's file to keep it off the site.
+
+**Editing on the website.** Click *Sign in to edit* at the bottom of the sidebar and paste a GitHub token. Create a fine-grained token that covers only this repository, with *Contents: Read and write* and nothing else. The token is kept in that browser's localStorage only. Your edits are saved as commits a few seconds after you stop typing; the dot in the sidebar shows whether everything is saved. The public version rebuilds a minute or two later (saving only to-dos or the board skips the rebuild). Sign out in Settings to remove the token from a device. Anyone without such a token can't change anything.
+
+**Editing on your laptop.** `npm start` first pulls the latest edits from GitHub. When you're done,
 
 ```bash
 npm run publish-site
 ```
 
-which commits everything and pushes; GitHub Actions then runs `npm run build` and deploys `dist/` to Pages within a minute or two. The public site is read-only and shows your paper notes and the day strip; to-dos, the board and suggested papers are left out of it. Add `public: false` to a paper's file to keep that paper off the site.
+commits, pulls anything new from the website, and pushes; GitHub Actions then rebuilds the site.
 
 The repository itself is public, so everything in `content/` (including to-dos, the board and the activity log) can be read on GitHub. `content/.trash/` stays local.
 
@@ -45,7 +49,7 @@ content/
   papers/*.md
   todos.json      board.json        settings.json     activity.json     events.json
   .trash/         deleted notes land here; move a file back to restore it
-public/           the app (index.html, app.css, app.js)
+public/           the app (index.html, app.css, app.js; remote.js saves to GitHub when you edit on the website)
 server.js         local server and save API
 build.js          static export
 ```

@@ -43,7 +43,15 @@ fs.copyFileSync(path.join(kx, 'katex.min.css'), path.join(OUT, 'vendor/katex/kat
 copyDir(path.join(kx, 'fonts'), path.join(OUT, 'vendor/katex/fonts'));
 
 const index = path.join(OUT, 'index.html');
-fs.writeFileSync(index, fs.readFileSync(index, 'utf8').replace('<!--STATIC-->', '<script>window.STATIC = true;</script>'));
+// The repository the site edits when you sign in (see public/remote.js).
+let repo = process.env.GITHUB_REPOSITORY || '';
+if (!repo) {
+  try {
+    const url = require('child_process').execSync('git remote get-url origin', { cwd: __dirname, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    repo = (url.match(/github\.com[:/]([^/]+\/[^/.]+?)(\.git)?$/) || [])[1] || '';
+  } catch { /* not a git checkout */ }
+}
+fs.writeFileSync(index, fs.readFileSync(index, 'utf8').replace('<!--STATIC-->', `<script>window.STATIC = true; window.REPO = ${JSON.stringify(repo)};</script>`));
 fs.writeFileSync(path.join(OUT, 'data.json'), JSON.stringify(data));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
