@@ -1,0 +1,32 @@
+{
+  "title": "Mech Interp Speedrun",
+  "author": "",
+  "start": "2026-12-07",
+  "tracks": [
+    {
+      "id": "foundations",
+      "name": "Foundations",
+      "blurb": "How a transformer moves information around: the residual stream, attention heads and the linear picture."
+    },
+    {
+      "id": "features",
+      "name": "Features and superposition",
+      "blurb": "What the model represents, and how more concepts than dimensions fit into one space."
+    },
+    {
+      "id": "circuits",
+      "name": "Circuits and causal methods",
+      "blurb": "Finding which components do the work: patching, ablations and circuit discovery."
+    },
+    {
+      "id": "lenses",
+      "name": "Lenses and probes",
+      "blurb": "Reading the model’s state partway through the forward pass."
+    },
+    {
+      "id": "safety",
+      "name": "Auditing and safety",
+      "blurb": "Using interpretability to check what a model is actually doing."
+    }
+  ]
+}

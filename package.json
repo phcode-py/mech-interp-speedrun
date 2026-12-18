@@ -1,0 +1,14 @@
+{
+  "name": "mech-interp-speedrun",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local lab notebook for a month of mechanistic interpretability.",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "katex": "^0.19.1",
+    "marked": "^18.4.2"
+  }
+}

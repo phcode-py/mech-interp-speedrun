@@ -1,0 +1,11 @@
+---
+added: 2026-12-18
+title: "Circuit Tracing: Revealing Computational Graphs in Language Models"
+status: suggested
+track: circuits
+url: https://transformer-circuits.pub/2025/attribution-graphs/methods.html
+authors: Ameisen et al.
+year: 2025
+---
+
+

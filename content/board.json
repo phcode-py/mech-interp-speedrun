@@ -1,0 +1,109 @@
+{
+  "columns": [
+    {
+      "id": "ideas",
+      "name": "Ideas",
+      "hint": "Half-formed. Move them right once they’re clear."
+    },
+    {
+      "id": "next",
+      "name": "Next",
+      "hint": "Clear enough to start."
+    },
+    {
+      "id": "doing",
+      "name": "Doing",
+      "hint": "Keep this short."
+    },
+    {
+      "id": "done",
+      "name": "Done",
+      "hint": ""
+    }
+  ],
+  "cards": [
+    {
+      "id": "c1",
+      "col": "doing",
+      "title": "Write-up on the obfuscated CoT experiment",
+      "notes": "",
+      "tasks": [
+        {
+          "text": "Audit existing research",
+          "done": false
+        },
+        {
+          "text": "Run MCQ ablations on the monitor",
+          "done": false
+        },
+        {
+          "text": "Follow-up: tasks that require an actual reasoning process, multiple ablations on malicious tasks, tasks that handle a user secret",
+          "done": false
+        },
+        {
+          "text": "Maybe: investigate whether J-space gets more pronounced (reasoning moves somewhere else)",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "col": "next",
+      "title": "Message labs for compute grants",
+      "notes": "",
+      "tasks": []
+    },
+    {
+      "id": "c3",
+      "col": "next",
+      "title": "Follow up deeper on J-lens",
+      "link": "papers/jpp-lens",
+      "notes": "",
+      "tasks": []
+    },
+    {
+      "id": "c4",
+      "col": "next",
+      "title": "Foundation on causality",
+      "link": "papers/causality",
+      "notes": "",
+      "tasks": []
+    },
+    {
+      "id": "c5",
+      "col": "ideas",
+      "title": "Prose post: history of science, and mech interp as a “new kind of science”",
+      "notes": "How is it different from historical encounters with the unknown?",
+      "tasks": []
+    },
+    {
+      "id": "c6",
+      "col": "ideas",
+      "title": "Apply to the RL residency at Prime Intellect",
+      "notes": "",
+      "tasks": []
+    },
+    {
+      "id": "c7",
+      "col": "ideas",
+      "title": "Benchmark: helpfulness in dangerous dual-use scenarios",
+      "notes": "",
+      "tasks": []
+    },
+    {
+      "id": "c8",
+      "col": "ideas",
+      "title": "Is there a direction for “fear” or “distrust in the model’s own capabilities”?",
+      "notes": "",
+      "tasks": []
+    },
+    {
+      "id": "c9",
+      "col": "ideas",
+      "title": "Benchmark for a model editing its own weights?",
+      "notes": "",
+      "tasks": []
+    }
+  ],
+  "nextId": 10
+}

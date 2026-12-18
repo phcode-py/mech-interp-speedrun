@@ -1,0 +1,50 @@
+[
+  {
+    "id": "tmxsyrp341",
+    "paper": "zoom-in",
+    "action": "read",
+    "text": "Read Zoom In: An Introduction to Circuits",
+    "done": false,
+    "created": "2026-12-18"
+  },
+  {
+    "id": "tmxsyrp340",
+    "paper": "linear-representation-hypothesis",
+    "action": "read",
+    "text": "Read The Linear Representation Hypothesis and the Geometry of LLMs",
+    "done": false,
+    "created": "2026-12-18"
+  },
+  {
+    "id": "tmxsyrp342",
+    "paper": "emotional-concepts",
+    "action": "read",
+    "text": "Read Emotional Concepts",
+    "done": false,
+    "created": "2026-12-18"
+  },
+  {
+    "id": "tmxsyrp343",
+    "paper": "llms-explain-neurons",
+    "action": "read",
+    "text": "Read Language models can explain neurons in language models",
+    "done": false,
+    "created": "2026-12-18"
+  },
+  {
+    "id": "tmxsyrp344",
+    "paper": "data-driven-circuit-discovery",
+    "action": "summarize",
+    "text": "Summarize Data-driven Circuit Discovery",
+    "done": false,
+    "created": "2026-12-18"
+  },
+  {
+    "id": "tmxsyrp345",
+    "paper": "toy-models-of-superposition",
+    "action": "summarize",
+    "text": "Summarize Toy Models of Superposition",
+    "done": false,
+    "created": "2026-12-18"
+  }
+]
