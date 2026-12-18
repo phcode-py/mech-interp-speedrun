@@ -18,4 +18,4 @@ $$p(\mu_j \mid x) = \text{SoftMax}(Wx)_j$$
 when denoting the $j$th row
 $$\Psi(\mu_j)= W_j$$
 
-on obtains (the paper shows this empirically) an embedding of a compact interval of $[200, 800] \subseteq \mathbb{R}$ into $\mathbb{R}^{d_model}$
+on obtains (the paper shows this empirically) an embedding of a compact interval of $[200, 800] \subseteq \mathbb{R}$ into $\mathbb{R}^{d_{model}}$
