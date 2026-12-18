@@ -1,5 +1,10 @@
 [
   {
+    "at": "2026-12-18T19:20:24.059Z",
+    "ref": "papers/monitoring-and-discovering-reward-hacking-with-internal-representation",
+    "text": "Added paper “Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations”"
+  },
+  {
     "at": "2026-12-18T16:30:48.878Z",
     "ref": "papers/emotional-concepts",
     "text": "Summarized “Emotional Concepts”",

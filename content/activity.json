@@ -37,8 +37,9 @@
       "papers/scaling-monosemanticity",
       "papers/activation-patching",
       "papers/automated-circuit-discovery",
-      "papers/emotional-concepts"
+      "papers/emotional-concepts",
+      "papers/monitoring-and-discovering-reward-hacking-with-internal-representation"
     ],
-    "events": 7
+    "events": 8
   }
 }
