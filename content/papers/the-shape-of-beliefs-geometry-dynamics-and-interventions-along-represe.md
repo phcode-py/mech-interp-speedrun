@@ -9,4 +9,4 @@ read_on: 2026-12-18
 
 This paper tries to identify non-linear "belief-gemeometry.
 
-The setup: give LLama a string of
+The setup: give LLama a string of numbers drawn from
