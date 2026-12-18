@@ -12,3 +12,5 @@ this paper is not super interesting.
 
 
 Method: hand-label a couple of prompts by emotion, average the activations first per tokens, then per emotion class. The paper calls this "emotion vectors"
+
+Finding:
