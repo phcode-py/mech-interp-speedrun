@@ -56,5 +56,11 @@
     "done": true,
     "created": "2026-12-18",
     "doneAt": "2026-12-18"
+  },
+  {
+    "id": "tmxtlpona",
+    "done": false,
+    "created": "2026-12-19",
+    "text": "write sqrt(tau) bench. evaluate agent behaviour when working with an uncompliant human operator"
   }
 ]
