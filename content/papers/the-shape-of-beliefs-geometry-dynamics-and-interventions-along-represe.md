@@ -11,4 +11,4 @@ This paper tries to identify non-linear "belief-gemeometry.
 
 The setup: give base model a string of numbers drawn from Normal $N(\mu, \sigma)$. The model in-context learns the correct distribution. 
 
-However it also represents this structure smoothly. Plotting residual stream activations in 3-PCA shows two parabola-like curves
+However it also represents this structure smoothly. Plotting residual stream activations in 3-PCA shows two parabola-like curves (each point
