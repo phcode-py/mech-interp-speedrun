@@ -35,8 +35,9 @@
       "todos",
       "papers/the-shape-of-beliefs-geometry-dynamics-and-interventions-along-represe",
       "papers/scaling-monosemanticity",
-      "papers/activation-patching"
+      "papers/activation-patching",
+      "papers/automated-circuit-discovery"
     ],
-    "events": 5
+    "events": 6
   }
 }

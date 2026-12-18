@@ -1,11 +1,12 @@
 ---
 added: 2026-12-18
 title: Towards Automated Circuit Discovery (ACDC)
-status: skimmed
+status: summarized
 track: circuits
 url: https://arxiv.org/abs/2304.14997
 authors: Conmy et al.
 year: 2023
+read_on: 2026-12-18
 ---
 
 Circuit discovery is split into three steps:
