@@ -9,4 +9,4 @@ read_on: 2026-12-18
 
 This paper tries to identify non-linear "belief-gemeometry.
 
-The setup: give base model a string of numbers drawn from Normal $N(
+The setup: give base model a string of numbers drawn from Normal $N(\mu, \sigma)$
