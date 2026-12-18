@@ -15,4 +15,5 @@ However it also represents this structure smoothly. Plotting residual stream act
 
 Additionally these embeddings predict the distributions parameters: fitting a logistic model. Let $x$ be the residual stream of a relevant token, then
 $$p(\mu_j \mid x) = \text{SoftMax}(Wx)_j$$
-when
+when denoting 
+$$\langle x, \Psi(\mu_j)\rangle
