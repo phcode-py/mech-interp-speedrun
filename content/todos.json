@@ -52,7 +52,8 @@
     "paper": "the-shape-of-beliefs-geometry-dynamics-and-interventions-along-represe",
     "action": "summarize",
     "text": "Summarize The Shape of Beliefs: Geometry, Dynamics, and Interventions along Representation Manifold...",
-    "done": false,
-    "created": "2026-12-18"
+    "done": true,
+    "created": "2026-12-18",
+    "doneAt": "2026-12-18"
   }
 ]
