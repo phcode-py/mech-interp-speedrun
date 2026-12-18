@@ -10,4 +10,5 @@ read_on: 2026-12-18
 
 this paper is not super interesting.
 
-method: hand-label a couple of prompts by emotion, average the activations first per tokens, then per emotion class. The paper calls this "emotion vectors"
+
+*method: hand-label a couple of prompts by emotion, average the activations first per tokens, then per emotion class. The paper calls this "emotion vectors"
