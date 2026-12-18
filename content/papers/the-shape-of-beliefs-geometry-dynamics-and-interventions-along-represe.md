@@ -9,4 +9,6 @@ read_on: 2026-12-18
 
 This paper tries to identify non-linear "belief-gemeometry.
 
-The setup: give base model a string of numbers drawn from Normal $N(\mu, \sigma)$. The model in-context learns the correct distrub
+The setup: give base model a string of numbers drawn from Normal $N(\mu, \sigma)$. The model in-context learns the correct distribution. 
+
+However it also represents
