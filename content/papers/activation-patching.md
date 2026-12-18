@@ -1,12 +1,13 @@
 ---
 added: 2026-12-18
 title: How to use and interpret activation patching
-status: read
+status: summarized
 track: circuits
 url: https://arxiv.org/abs/2404.15255
 authors: Heimersheim, Nanda
 year: 2024
 tags: ["patching"]
+read_on: 2026-12-18
 ---
 
 The core idea of activation patching is to have two kinds of prompts:

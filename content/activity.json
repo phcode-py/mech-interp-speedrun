@@ -34,8 +34,9 @@
     "docs": [
       "todos",
       "papers/the-shape-of-beliefs-geometry-dynamics-and-interventions-along-represe",
-      "papers/scaling-monosemanticity"
+      "papers/scaling-monosemanticity",
+      "papers/activation-patching"
     ],
-    "events": 4
+    "events": 5
   }
 }
