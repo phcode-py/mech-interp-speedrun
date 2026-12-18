@@ -8,3 +8,4 @@ read_on: 2026-12-18
 ---
 
 This paper tries to identify non-linear "belief-gemeometry.
+Two distinct manifolds could be found
