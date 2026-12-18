@@ -46,5 +46,13 @@
     "text": "Summarize Toy Models of Superposition",
     "done": false,
     "created": "2026-12-18"
+  },
+  {
+    "id": "tmxt4bl0070",
+    "paper": "the-shape-of-beliefs-geometry-dynamics-and-interventions-along-represe",
+    "action": "summarize",
+    "text": "Summarize The Shape of Beliefs: Geometry, Dynamics, and Interventions along Representation Manifold...",
+    "done": false,
+    "created": "2026-12-18"
   }
 ]

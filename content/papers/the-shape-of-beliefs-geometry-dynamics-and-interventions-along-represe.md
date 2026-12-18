@@ -1,9 +1,10 @@
 ---
 title: "The Shape of Beliefs: Geometry, Dynamics, and Interventions along Representation Manifold..."
-status: todo
+status: read
 track: foundations
 url: https://arxiv.org/html/2602.02315
 added: 2026-12-18
+read_on: 2026-12-18
 ---
 
 
