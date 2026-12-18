@@ -30,14 +30,15 @@
     "manual": 2
   },
   "2026-12-18": {
-    "words": 175,
+    "words": 189,
     "docs": [
       "todos",
       "papers/the-shape-of-beliefs-geometry-dynamics-and-interventions-along-represe",
       "papers/scaling-monosemanticity",
       "papers/activation-patching",
-      "papers/automated-circuit-discovery"
+      "papers/automated-circuit-discovery",
+      "papers/emotional-concepts"
     ],
-    "events": 6
+    "events": 7
   }
 }

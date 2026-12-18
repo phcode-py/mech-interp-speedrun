@@ -1,5 +1,11 @@
 [
   {
+    "at": "2026-12-18T16:30:48.878Z",
+    "ref": "papers/emotional-concepts",
+    "text": "Summarized “Emotional Concepts”",
+    "status": "summarized"
+  },
+  {
     "at": "2026-12-18T15:31:11.589Z",
     "ref": "papers/automated-circuit-discovery",
     "text": "Summarized “Towards Automated Circuit Discovery (ACDC)”",

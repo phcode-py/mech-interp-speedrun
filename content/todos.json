@@ -20,8 +20,9 @@
     "paper": "emotional-concepts",
     "action": "read",
     "text": "Read Emotional Concepts",
-    "done": false,
-    "created": "2026-12-18"
+    "done": true,
+    "created": "2026-12-18",
+    "doneAt": "2026-12-18"
   },
   {
     "id": "tmxsyrp343",
