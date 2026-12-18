@@ -17,3 +17,5 @@ Additionally these embeddings predict the distributions parameters: fitting a lo
 $$p(\mu_j \mid x) = \text{SoftMax}(Wx)_j$$
 when denoting the $j$th row
 $$\Psi(\mu_j)= W_j$$
+
+on obtains (
