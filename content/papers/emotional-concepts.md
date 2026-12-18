@@ -8,20 +8,4 @@ year: 2026
 read_on: 2026-12-18
 ---
 
-## In one sentence
 
-
-## Key ideas
-
-- 
-
-## How it works
-
-
-## What I'm unsure about
-
-?? 
-
-## Connections
-
--
