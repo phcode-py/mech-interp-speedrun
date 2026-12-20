@@ -20,4 +20,4 @@ The goal of this PLT is to facilitate discoviers of paths that might be independ
 
 ?? all attributions are one token at a time: one token attributes for a change in one other. might there be situations in which a token only attributes under the presence of one other token?
 
-?? The Path via attention and the absence of the QK part suggests that,
+?? The Path via attention and the absence of the QK part suggests that
