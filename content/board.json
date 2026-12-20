@@ -101,7 +101,14 @@
       "title": "Can KL penalty still result in difficult to understand output?",
       "notes": "",
       "tasks": []
+    },
+    {
+      "id": "c12",
+      "col": "ideas",
+      "title": "Do models lie with a true heart or do they lie like psycopaths (ie does the internal actiation predict that they are going to lie or do they live in an \"alternate reality\"",
+      "notes": "",
+      "tasks": []
     }
   ],
-  "nextId": 12
+  "nextId": 13
 }
