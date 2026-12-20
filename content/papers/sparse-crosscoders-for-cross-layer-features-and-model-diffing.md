@@ -13,3 +13,6 @@ The paper introdcues the mathematical abstraction of crosscoders as a wide and s
 1. SAEs: read $x_l$, write $x_l$ in the residual stream
 2. Per-Layer Transcoders: read $x_l$, write $\operatorname{MLP}(x_l)$ replacing the models (polysemantic) MLP
 3. Cross-Layer Transcoder (this papers contribution): read $x_l$, write $x_{l+1}, x_{l+2}, \cdots$. More formally cross-layer, strictly causal, MLP crosscoder
+
+
+??
