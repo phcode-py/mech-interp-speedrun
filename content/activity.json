@@ -52,8 +52,9 @@
   "2026-12-20": {
     "words": 0,
     "docs": [
-      "papers/persona-axis"
+      "papers/persona-axis",
+      "papers/circuit-tracing"
     ],
-    "events": 1
+    "events": 2
   }
 }

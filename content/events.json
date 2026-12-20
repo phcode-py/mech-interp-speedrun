@@ -1,5 +1,11 @@
 [
   {
+    "at": "2026-12-20T12:10:36.364Z",
+    "ref": "papers/circuit-tracing",
+    "text": "Queued “Circuit Tracing: Revealing Computational Graphs in Language Models”",
+    "status": "todo"
+  },
+  {
     "at": "2026-12-20T10:47:08.401Z",
     "ref": "papers/persona-axis",
     "text": "Added paper “Persona Axis”"
