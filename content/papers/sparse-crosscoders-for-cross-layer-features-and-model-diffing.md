@@ -11,4 +11,4 @@ the opener is that superposition might not only happen at a single point in the 
 
 1. The paper introdcues the mathematical abstraction of crosscoders as a wide and shallow microscope inserted at some positions. A cross coder is defined by its read and write set and is always trained to reproduce the base models write given the same read. Special cases are
 - SAEs: read $x_l$, write $x_l$ in the residual stream
-- Per-Layer Transcoders: read $x_l$
+- Per-Layer Transcoders: read $x_l$, write $
