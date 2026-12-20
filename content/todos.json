@@ -62,5 +62,14 @@
     "done": false,
     "created": "2026-12-19",
     "text": "write sqrt(tau) bench. evaluate agent behaviour when working with an uncompliant human operator"
+  },
+  {
+    "id": "tmxvxqc2s61",
+    "paper": "sparse-crosscoders-for-cross-layer-features-and-model-diffing",
+    "action": "summarize",
+    "text": "Summarize Sparse Crosscoders for Cross-Layer Features and Model Diffing",
+    "done": true,
+    "created": "2026-12-20",
+    "doneAt": "2026-12-20"
   }
 ]

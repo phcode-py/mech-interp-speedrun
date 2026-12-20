@@ -55,8 +55,10 @@
       "papers/persona-axis",
       "papers/circuit-tracing",
       "papers/transcoders-find-interpretable-llm-feature-circuits",
-      "papers/cyborg-language-models"
+      "papers/cyborg-language-models",
+      "papers/sparse-crosscoders-for-cross-layer-features-and-model-diffing",
+      "todos"
     ],
-    "events": 5
+    "events": 8
   }
 }

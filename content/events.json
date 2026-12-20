@@ -1,5 +1,22 @@
 [
   {
+    "at": "2026-12-20T14:22:15.178Z",
+    "ref": "papers/sparse-crosscoders-for-cross-layer-features-and-model-diffing",
+    "text": "Summarized “Sparse Crosscoders for Cross-Layer Features and Model Diffing”",
+    "status": "summarized"
+  },
+  {
+    "at": "2026-12-20T14:22:14.695Z",
+    "ref": "papers/sparse-crosscoders-for-cross-layer-features-and-model-diffing",
+    "text": "Read “Sparse Crosscoders for Cross-Layer Features and Model Diffing”",
+    "status": "read"
+  },
+  {
+    "at": "2026-12-20T14:22:12.991Z",
+    "ref": "papers/sparse-crosscoders-for-cross-layer-features-and-model-diffing",
+    "text": "Added paper “Sparse Crosscoders for Cross-Layer Features and Model Diffing”"
+  },
+  {
     "at": "2026-12-20T13:22:17.598Z",
     "ref": "papers/cyborg-language-models",
     "text": "Added paper “Cyborg Language Models”"
