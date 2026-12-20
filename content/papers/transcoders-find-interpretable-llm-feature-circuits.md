@@ -10,4 +10,5 @@ read_on: 2026-12-20
 Per-MLP transcoders are wide one-hidden MLPs that replace the models normal MLP, trained preserve its input-output behaviour while keeping its hidden state sparse. 
 
 This accomplishes two goals:
--*Activation-2-Activation a
+
+- **Neuron-2-Neuron attribution factors**
