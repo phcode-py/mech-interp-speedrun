@@ -92,7 +92,7 @@ const S = {
   data: null, byKey: new Map(), names: new Map(), all: [],
   back: new Map(), out: new Map(), missing: new Map(), questions: [],
   modes: {}, saveT: {}, pending: new Map(),
-  mapMode: 'map', mapHidden: new Set(), sort: { k: 'status', dir: -1 },
+  mapMode: 'map', qFilter: 'all', qEdit: null, mapHidden: new Set(), sort: { k: 'status', dir: -1 },
   openCard: null, drawer: null, drawerEnter: false, lastPath: null,
 };
 
@@ -633,6 +633,92 @@ function drawSuggest(input) {
 
 // ---------- view: reading map ----------
 
+// ---------- questions (the ?? lines in a paper's notes), shown per paper on the reading map ----------
+
+// The ?? lines of one paper, in order, with where they sit in the notes.
+function paperQuestions(p) {
+  const out = [];
+  const lines = String(p.body || '').split('\n');
+  lines.forEach((line, i) => {
+    const m = line.match(/^\?\?[ \t]+(.+?)(?:[ \t]*=>[ \t]*(.+?))?[ \t]*$/);
+    if (m) out.push({ line: i, q: m[1].trim(), a: (m[2] || '').trim() });
+  });
+  return out;
+}
+
+// Rewrite one ?? line (or add a new one after the last), save, and redraw.
+function writeQuestion(p, lineNo, q, a) {
+  const lines = String(p.body || '').split('\n');
+  const text = `?? ${q.trim()}${a && a.trim() ? ` => ${a.trim()}` : ''}`;
+  if (lineNo == null) {
+    const qs = paperQuestions(p);
+    if (qs.length) lines.splice(qs[qs.length - 1].line + 1, 0, text);
+    else {
+      while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+      lines.push('', text);
+    }
+  } else lines[lineNo] = text;
+  p.body = lines.join('\n');
+  reindex();
+  saveDoc(p);
+}
+
+function questionsHtml(papers) {
+  const o = trackOrder();
+  const groups = papers
+    .map((p) => ({ p, qs: paperQuestions(p) }))
+    .filter((g) => g.qs.length && (S.qFilter === 'all' || g.qs.some((q) => !q.a)))
+    .sort((a, b) => (a.qs.some((q) => !q.a) ? 0 : 1) - (b.qs.some((q) => !q.a) ? 0 : 1)
+      || (o[a.p.meta.track] ?? 99) - (o[b.p.meta.track] ?? 99) || a.p.meta.title.localeCompare(b.p.meta.title));
+  const all = papers.flatMap((p) => paperQuestions(p));
+  const open = all.filter((q) => !q.a).length, answered = all.length - open;
+  const without = papers.filter((p) => level(p) >= 0 && !paperQuestions(p).length)
+    .sort((a, b) => level(b) - level(a) || a.meta.title.localeCompare(b.meta.title));
+
+  const item = (p, q) => {
+    const editing = S.qEdit && S.qEdit.slug === p.slug && S.qEdit.line === q.line;
+    return `<li class="qitem${q.a ? ' answered' : ''}" data-q-slug="${p.slug}" data-q-line="${q.line}">
+      <span class="q-mark" aria-hidden="true">${q.a ? '✓' : '?'}</span>
+      <div class="qbody">
+        <p class="q-text">${renderInline(q.q)}</p>
+        ${editing
+          ? `<input class="input q-ans-input" data-q-ans value="${esc(q.a)}" placeholder="Write the answer and press Enter. Esc cancels." aria-label="Answer">`
+          : q.a ? `<p class="q-ans">${renderInline(q.a)}</p>` : ''}
+      </div>
+      ${STATIC || editing ? '' : `<button type="button" class="q-act" data-q-answer>${q.a ? 'Edit answer' : 'Answer'}</button>`}
+    </li>`;
+  };
+
+  return `<div class="qview">
+    <div class="qview-head">
+      <p class="muted">${all.length ? `${plural(open, 'open question')}, ${answered} answered. Questions are the lines in your notes that start with <code>??</code>.` : 'No questions yet. Ask one below, or start a line in a paper’s notes with <code>??</code>.'}</p>
+      ${answered ? `<div class="seg seg-sm" role="group" aria-label="Which questions">
+        <button type="button" data-q-filter="all" aria-pressed="${S.qFilter === 'all'}">All</button>
+        <button type="button" data-q-filter="open" aria-pressed="${S.qFilter === 'open'}">Open</button>
+      </div>` : ''}
+    </div>
+    ${groups.map(({ p, qs }) => {
+      const shown = S.qFilter === 'open' ? qs.filter((q) => !q.a) : [...qs.filter((q) => !q.a), ...qs.filter((q) => q.a)];
+      return `<section class="qpaper">
+        <header class="qp-head">
+          <span class="sw s-${esc(p.meta.status)}" title="${esc(PAPER_STATUS.find((s) => s.id === p.meta.status)?.label || '')}"></span>
+          <a class="qp-title" href="${href(p)}" data-peek="${p.slug}">${esc(p.meta.title)}</a>
+          <span class="qp-track">${esc(trackName(p.meta.track))}</span>
+        </header>
+        <ul class="qlist">${shown.map((q) => item(p, q)).join('')}</ul>
+        ${STATIC ? '' : `<input class="input q-new" data-q-new="${p.slug}" placeholder="Ask another question about this paper" aria-label="New question about ${esc(p.meta.title)}">`}
+      </section>`;
+    }).join('')}
+    ${STATIC || !without.length ? '' : `<section class="qpaper q-other">
+      <header class="qp-head"><span class="qp-title">Ask about another paper</span></header>
+      <div class="q-other-row">
+        <select class="select" data-q-paper aria-label="Paper">${without.map((p) => `<option value="${p.slug}">${esc(p.meta.title)}</option>`).join('')}</select>
+        <input class="input q-new" data-q-new="" placeholder="Your question" aria-label="New question">
+      </div>
+    </section>`}
+  </div>`;
+}
+
 function viewMap() {
   const d = S.data, tracks = [...(d.settings.tracks || [])];
   const papers = d.papers;
@@ -643,11 +729,14 @@ function viewMap() {
   const firstAuthor = (p) => String(p.meta.authors || '').replace(/\bet al\.?/i, '').split(/[,&]| and /)[0].trim().split(' ').pop();
   const onList = papers.filter((p) => level(p) >= 0);
   const readN = onList.filter((p) => level(p) >= 2).length;
+  const openQ = S.questions.filter((q) => !q.a && S.byKey.get(q.key)?.kind === 'papers').length;
 
   const node = (p) => {
     const m = [firstAuthor(p), p.meta.year].filter(Boolean).join(' ');
     const notes = wc(p.body) >= 30;
-    return `<a class="node s-${esc(p.meta.status || 'todo')}${notes ? ' has-notes' : ''}${S.drawer === p.slug ? ' peeked' : ''}" href="${href(p)}" data-peek="${p.slug}"><span class="t">${esc(p.meta.title)}</span>${m ? `<span class="m">${esc(m)}</span>` : ''}</a>`;
+    const open = S.questions.filter((q) => q.key === key(p) && !q.a).length;
+    const qc = open ? `<span class="qc" title="${plural(open, 'open question')}">?\u2009${open}</span>` : '';
+    return `<a class="node s-${esc(p.meta.status || 'todo')}${notes ? ' has-notes' : ''}${S.drawer === p.slug ? ' peeked' : ''}" href="${href(p)}" data-peek="${p.slug}"><span class="t">${esc(p.meta.title)}</span>${m || qc ? `<span class="m">${esc(m)}${qc}</span>` : ''}</a>`;
   };
 
   let body;
@@ -670,6 +759,8 @@ function viewMap() {
       <span><span class="sw s-suggested"></span>Suggested reading that isn’t on your list yet</span>
       <span><span class="dot-notes"></span>Has notes</span>
     </div>`;
+  } else if (S.mapMode === 'questions') {
+    body = questionsHtml(papers.filter(visible));
   } else {
     const { k, dir } = S.sort;
     const val = (p) => ({ title: p.meta.title.toLowerCase(), track: trackName(p.meta.track), status: level(p), read_on: p.meta.read_on || '', notes: wc(p.body) }[k]);
@@ -696,6 +787,7 @@ function viewMap() {
         <div class="seg" role="group" aria-label="Layout">
           <button type="button" data-map-mode="map" aria-pressed="${S.mapMode === 'map'}">Map</button>
           <button type="button" data-map-mode="list" aria-pressed="${S.mapMode === 'list'}">List</button>
+          <button type="button" data-map-mode="questions" aria-pressed="${S.mapMode === 'questions'}">Questions${openQ ? `<span class="seg-n">${openQ}</span>` : ''}</button>
         </div>
         ${STATIC ? '' : `<button class="btn btn-primary" data-act="new" data-kind="papers">${svg('plus')}Add paper</button>`}
       </div>
@@ -1402,6 +1494,16 @@ function bindGlobal() {
     }
 
     // map controls
+    const qf = t.closest('[data-q-filter]');
+    if (qf) { S.qFilter = qf.dataset.qFilter; return viewMap(); }
+    if (t.closest('[data-q-answer]')) {
+      const li = t.closest('.qitem');
+      S.qEdit = { slug: li.dataset.qSlug, line: Number(li.dataset.qLine) };
+      viewMap();
+      const inp = $('[data-q-ans]');
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+      return;
+    }
     const mm = t.closest('[data-map-mode]');
     if (mm) { S.mapMode = mm.dataset.mapMode; return viewMap(); }
     const fb = t.closest('[data-filter]');
@@ -1429,6 +1531,28 @@ function bindGlobal() {
 
   view.addEventListener('keydown', (e) => {
     const t = e.target;
+    // questions on the reading map: answer one, or ask a new one
+    if (t.dataset.qAns !== undefined && (e.key === 'Enter' || e.key === 'Escape')) {
+      e.preventDefault();
+      const li = t.closest('.qitem'), p = S.byKey.get(`papers/${li.dataset.qSlug}`);
+      const q = p && paperQuestions(p).find((x) => x.line === Number(li.dataset.qLine));
+      S.qEdit = null;
+      if (e.key === 'Enter' && q && t.value.trim() !== q.a) {
+        writeQuestion(p, q.line, q.q, t.value);
+        toast(t.value.trim() ? 'Answer saved' : 'Answer removed; the question is open again');
+      }
+      return viewMap();
+    }
+    if (t.dataset.qNew !== undefined && e.key === 'Enter' && t.value.trim()) {
+      e.preventDefault();
+      const slug = t.dataset.qNew || $('[data-q-paper]')?.value;
+      const p = slug && S.byKey.get(`papers/${slug}`);
+      if (!p) return;
+      writeQuestion(p, null, t.value.replace(/^\?\?\s*/, ''));
+      viewMap();
+      $(`[data-q-new="${slug}"]`)?.focus();
+      return;
+    }
     // title and to-do text: Enter finishes editing
     if ((t.id === 'doc-title' || t.dataset.todoText !== undefined) && e.key === 'Enter') { e.preventDefault(); t.blur(); }
     // to-do: add, with paper suggestions
