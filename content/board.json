@@ -94,7 +94,14 @@
       "title": "Training set for optimal agent to agent communcation and neuralese",
       "notes": "",
       "tasks": []
+    },
+    {
+      "id": "c11",
+      "col": "ideas",
+      "title": "Can KL penalty still result in difficult to understand output?",
+      "notes": "",
+      "tasks": []
     }
   ],
-  "nextId": 11
+  "nextId": 12
 }
