@@ -16,3 +16,8 @@ This accomplishes two goals:
 
 
 The goal of this PLT is to facilitate discoviers of paths that might be independent of the input, ie an actual property of the model
+
+
+?? all attributions are one token at a time: one token attributes for a change in one other. might there be situations in which a token only attributes under the presence of one other token?
+
+??
