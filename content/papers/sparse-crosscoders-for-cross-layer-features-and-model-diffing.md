@@ -7,4 +7,4 @@ added: 2026-12-20
 read_on: 2026-12-20
 ---
 
-the opener is that superposition might not only happen at a single point in the model (e.g. the way SAE would assume it) but it might be split across layers. This can be motivated by thinking about layers as running "weakly in paralell" that is, most input to a layer k comes from the residual stream NOT written by layer l
+the opener is that superposition might not only happen at a single point in the model (e.g. the way SAE would assume it) but it might be split across layers. This can be motivated by thinking about layers as running "weakly in paralell" that is, most input to a layer k comes from the residual stream NOT written by layer l, so layer k and layer l are only loosley coupled.
