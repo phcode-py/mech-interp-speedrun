@@ -1,5 +1,10 @@
 [
   {
+    "at": "2026-12-20T10:47:08.401Z",
+    "ref": "papers/persona-axis",
+    "text": "Added paper “Persona Axis”"
+  },
+  {
     "at": "2026-12-18T19:20:24.059Z",
     "ref": "papers/monitoring-and-discovering-reward-hacking-with-internal-representation",
     "text": "Added paper “Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations”"
