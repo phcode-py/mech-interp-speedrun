@@ -21,4 +21,4 @@ the paper uses strictly causal cross-layer transcoders for each layer and builds
 
 An edge is drawn by calculating the direct linear-effect between two nodes(activation$\times$gradient).
 
-An analysis can be made by starting from the top prediction and working your way back. If nodes are to fin
+An analysis can be made by starting from the top prediction and working your way back. Nodes are usually too fine grained to be useful. Therefore one c
