@@ -1,5 +1,17 @@
 [
   {
+    "at": "2026-12-20T15:14:21.999Z",
+    "ref": "papers/circuit-tracing",
+    "text": "Summarized “Circuit Tracing: Revealing Computational Graphs in Language Models”",
+    "status": "summarized"
+  },
+  {
+    "at": "2026-12-20T15:14:21.518Z",
+    "ref": "papers/circuit-tracing",
+    "text": "Skimmed “Circuit Tracing: Revealing Computational Graphs in Language Models”",
+    "status": "skimmed"
+  },
+  {
     "at": "2026-12-20T14:39:57.157Z",
     "ref": "papers/circuit-tracing",
     "text": "Summarized “Circuit Tracing: Revealing Computational Graphs in Language Models”",

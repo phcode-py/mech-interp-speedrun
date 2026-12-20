@@ -71,5 +71,14 @@
     "done": true,
     "created": "2026-12-20",
     "doneAt": "2026-12-20"
+  },
+  {
+    "id": "tmxvzlcr115",
+    "paper": "circuit-tracing",
+    "action": "summarize",
+    "text": "Summarize Circuit Tracing: Revealing Computational Graphs in Language Models",
+    "done": true,
+    "created": "2026-12-20",
+    "doneAt": "2026-12-20"
   }
 ]
