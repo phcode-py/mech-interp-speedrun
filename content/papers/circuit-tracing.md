@@ -17,4 +17,4 @@ the paper uses strictly causal cross-layer transcoders for each layer and builds
 - The output nodes correspond to candidate output tokens
 - The intermediate nodes correspond to active cross-layer transcoder features at each prompt token position.
 - The primary input nodes of the graph correspond to the embeddings of the prompt tokens.
-- Additional input nodes (“error nodes”) correspond to the portion of each MLP output in the underlying model left unexplained by the CLT. (they are calculated per prompt
+- Additional input nodes (“error nodes”) correspond to the portion of each MLP output in the underlying model left unexplained by the CLT. (they are calculated per prompt fixed vectors added to the residual stream to
