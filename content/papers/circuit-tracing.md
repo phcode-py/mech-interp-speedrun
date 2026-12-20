@@ -20,3 +20,5 @@ the paper uses strictly causal cross-layer transcoders for each layer and builds
 - Additional input nodes (“error nodes”) correspond to the portion of each MLP output in the underlying model left unexplained by the CLT. (they are calculated per prompt fixed vectors added to the residual stream to add back the loss of the CLT)
 
 An edge is drawn by calculating the direct linear-effect between two nodes(activation$\times$gradient).
+
+An analysis can be made by starting from the top prediction and working your way back.
