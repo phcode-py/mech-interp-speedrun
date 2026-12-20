@@ -11,4 +11,4 @@ Per-MLP transcoders are wide one-hidden MLPs that replace the models normal MLP,
 
 This accomplishes two goals:
 
-- **Neuron-2-Neuron attribution factors**
+- **Neuron-2-Neuron attribution factors**: When using SAE
