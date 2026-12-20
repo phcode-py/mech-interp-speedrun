@@ -1,5 +1,11 @@
 [
   {
+    "at": "2026-12-20T14:39:57.157Z",
+    "ref": "papers/circuit-tracing",
+    "text": "Summarized “Circuit Tracing: Revealing Computational Graphs in Language Models”",
+    "status": "summarized"
+  },
+  {
     "at": "2026-12-20T14:22:15.178Z",
     "ref": "papers/sparse-crosscoders-for-cross-layer-features-and-model-diffing",
     "text": "Summarized “Sparse Crosscoders for Cross-Layer Features and Model Diffing”",
