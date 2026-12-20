@@ -1,5 +1,10 @@
 [
   {
+    "at": "2026-12-20T13:22:17.598Z",
+    "ref": "papers/cyborg-language-models",
+    "text": "Added paper “Cyborg Language Models”"
+  },
+  {
     "at": "2026-12-20T12:56:59.159Z",
     "ref": "papers/transcoders-find-interpretable-llm-feature-circuits",
     "text": "Summarized “Transcoders Find Interpretable LLM Feature Circuits”",
