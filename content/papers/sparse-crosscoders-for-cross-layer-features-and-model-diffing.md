@@ -12,7 +12,7 @@ the opener is that superposition might not only happen at a single point in the 
 The paper introdcues the mathematical abstraction of crosscoders as a wide and shallow microscope inserted at some positions. A cross coder is defined by its read and write set and is always trained to reproduce the base models write given the same read, subject to a sparsity penalty. Special cases are
 1. SAEs: read $x_l$, write $x_l$ in the residual stream
 2. Per-Layer Transcoders: read $x_l$, write $\operatorname{MLP}(x_l)$ replacing the models (polysemantic) MLP
-3. Cross-Layer Transcoder (this papers contribution): read $x_l$, write $\operatorname{MLP}(x_{l}, x_{l+2}, \cdots$. More formally cross-layer, strictly causal, MLP crosscoder
+3. Cross-Layer Transcoder (this papers contribution): read $x_l$, write $\operatorname{MLP}(x_{l}), x_{l+2}, \cdots$. More formally cross-layer, strictly causal, MLP crosscoder
 
 
 ?? Causal Attribution graphs draw nodes when the a layers cross-layer transcoder
