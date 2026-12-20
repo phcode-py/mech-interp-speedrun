@@ -87,7 +87,14 @@
       "title": "Benchmark for a model editing its own weights?",
       "notes": "",
       "tasks": []
+    },
+    {
+      "id": "c10",
+      "col": "ideas",
+      "title": "Training set for optimal agent to agent communcation and neuralese",
+      "notes": "",
+      "tasks": []
     }
   ],
-  "nextId": 10
+  "nextId": 11
 }
