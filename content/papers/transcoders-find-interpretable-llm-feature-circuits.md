@@ -15,4 +15,4 @@ This accomplishes two goals:
 -  **Neuron-2-Neuron attribution factors (on different Tokens)** the roughly same procedure works also trough attention. Importantly the input-indepentend factor accounts only for the OV part of the attention circuit because the QK part is non-linear (attentions softmax)
 
 
-The goal of this PLT is to facilitate discoviers of paths that might be independent of the indput.
+The goal of this PLT is to facilitate discoviers of paths that might be independent of the input, ie an actual property of the model
