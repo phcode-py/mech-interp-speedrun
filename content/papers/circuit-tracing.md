@@ -27,4 +27,4 @@ An analysis can be made by starting from the top prediction and working your way
 
 ?? Does this work together well with Cyborg Language models? What is the actual use of this technique?
 
-?? If "Neural networks are already clean" then do attribution graphs or
+?? If "Neural networks are already clean" then do attribution graphs on raw neurons yield comparable results?
