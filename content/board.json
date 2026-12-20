@@ -54,22 +54,6 @@
       "tasks": []
     },
     {
-      "id": "c3",
-      "col": "next",
-      "title": "Follow up deeper on J-lens",
-      "link": "papers/jpp-lens",
-      "notes": "",
-      "tasks": []
-    },
-    {
-      "id": "c4",
-      "col": "next",
-      "title": "Foundation on causality",
-      "link": "papers/causality",
-      "notes": "",
-      "tasks": []
-    },
-    {
       "id": "c5",
       "col": "ideas",
       "title": "Prose post: history of science, and mech interp as a “new kind of science”",

@@ -57,7 +57,8 @@
       "papers/transcoders-find-interpretable-llm-feature-circuits",
       "papers/cyborg-language-models",
       "papers/sparse-crosscoders-for-cross-layer-features-and-model-diffing",
-      "todos"
+      "todos",
+      "board"
     ],
     "events": 11
   }
