@@ -53,8 +53,9 @@
     "words": 0,
     "docs": [
       "papers/persona-axis",
-      "papers/circuit-tracing"
+      "papers/circuit-tracing",
+      "papers/transcoders-find-interpretable-llm-feature-circuits"
     ],
-    "events": 2
+    "events": 3
   }
 }

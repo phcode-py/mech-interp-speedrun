@@ -1,5 +1,10 @@
 [
   {
+    "at": "2026-12-20T12:11:54.597Z",
+    "ref": "papers/transcoders-find-interpretable-llm-feature-circuits",
+    "text": "Added paper “Transcoders Find Interpretable LLM Feature Circuits”"
+  },
+  {
     "at": "2026-12-20T12:10:36.364Z",
     "ref": "papers/circuit-tracing",
     "text": "Queued “Circuit Tracing: Revealing Computational Graphs in Language Models”",
