@@ -19,4 +19,4 @@ the paper uses strictly causal cross-layer transcoders for each layer and builds
 - The primary input nodes of the graph correspond to the embeddings of the prompt tokens.
 - Additional input nodes (“error nodes”) correspond to the portion of each MLP output in the underlying model left unexplained by the CLT. (they are calculated per prompt fixed vectors added to the residual stream to add back the loss of the CLT)
 
-An edge is drawn by calculating the linear-effect (activation$\times$gradient)
+An edge is drawn by calculating the direct linear-effect (activation$\times$gradient)
