@@ -9,4 +9,7 @@ year: 2025
 read_on: 2026-12-20
 ---
 
+NEED TO COME BACK TO THIS. 
 
+roughly: 
+the paper uses per layer strictly causal
