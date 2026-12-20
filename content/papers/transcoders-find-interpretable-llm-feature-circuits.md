@@ -12,4 +12,4 @@ Per-MLP transcoders (PLT) are wide one-hidden MLPs that replace the models norma
 This accomplishes two goals:
 
 - **Neuron-2-Neuron attribution factors (on same Token)**: When using two SAEs at Layer $l$ (pre and post MLP) the input-times-gradient (= first order linear approximation of attribution) contains an input dependent factor in its gradient, that is, the gradient is not constant with respect to the input (There is a non-linear function, the MLP, in between). When replacing the entire MLP instead with a PLT, (interpretable) Neurons have nothing non-linear in between them and the gradient becomes input-indepented
--  **Neuron-2-Neuron attribution factors (on different Tokens)** the roughly same procedure works also tr
+-  **Neuron-2-Neuron attribution factors (on different Tokens)** the roughly same procedure works also trough attention, which is itse
