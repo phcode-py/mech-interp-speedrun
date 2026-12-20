@@ -7,4 +7,4 @@ added: 2026-12-20
 read_on: 2026-12-20
 ---
 
-
+Per-MLP transcoders are wide one-hidden MLPs that replace the
