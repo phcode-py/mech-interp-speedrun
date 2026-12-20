@@ -15,4 +15,4 @@ The paper introdcues the mathematical abstraction of crosscoders as a wide and s
 3. Cross-Layer Transcoder (this papers contribution): read $x_l$, write $x_{l+1}, x_{l+2}, \cdots$. More formally cross-layer, strictly causal, MLP crosscoder
 
 
-?? Causal Attribution graphs draw nodes when the a layers
+?? Causal Attribution graphs draw nodes when the a layers cross
