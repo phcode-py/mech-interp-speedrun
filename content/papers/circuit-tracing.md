@@ -12,4 +12,4 @@ read_on: 2026-12-20
 NEED TO COME BACK TO THIS. 
 
 roughly: 
-the paper uses strictly causal cross-layer transcoders for each layer and builds a graph
+the paper uses strictly causal cross-layer transcoders for each layer and builds a graph where the node
