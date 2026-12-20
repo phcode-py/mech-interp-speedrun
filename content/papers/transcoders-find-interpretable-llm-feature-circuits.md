@@ -20,4 +20,4 @@ The goal of this PLT is to facilitate discoviers of paths that might be independ
 
 ?? all attributions are one token at a time: one token attributes for a change in one other. might there be situations in which a token only attributes under the presence of one other token?
 
-?? The Path via attention and the absence of the QK part suggests that the input independent part says "a circuit exists this strongly" and this is then scaled by an input dependent factor (
+?? The Path via attention and the absence of the QK part suggests that the input independent part says "a circuit exists this strongly" and this is then scaled by an input dependent factor saying "how strongly do i want to use this path". How do different strengths look here?
