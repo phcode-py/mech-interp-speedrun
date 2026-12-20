@@ -23,4 +23,6 @@ An edge is drawn by calculating the direct linear-effect between two nodes(activ
 
 An analysis can be made by starting from the top prediction and working your way back. Nodes are usually too fine grained to be useful. Therefore one groups them into supernodes.
 
-?? MUST READ:
+?? MUST READ: https://transformer-circuits.pub/2025/attribution-graphs/methods.html#graphs-interventions
+
+??
