@@ -11,5 +11,6 @@ Method:
 The Generated 240 persona prompts (in pairs, does exhibit, does not exhibit) Then,
 they collected the post-MLP residual stream activation of all response tokens and subtracted the mean
 negatively-elicited response activation from the mean positively-elicited activation to obtain our trait
-vectors. Similarly to the role space discussed in the main body of this paper, we ran PCA on these
-240 trait vectors to interpret the main dimensions of variation within this "trait space."
+vectors. Then they standardized these role vectors by subtracting the mean vector across roles and ran PCA on them
+(n = 377 to 463, depending on the model) to find the main axes of persona variation when the model
+expresses different characteristics.
