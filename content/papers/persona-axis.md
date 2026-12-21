@@ -1,9 +1,10 @@
 ---
 title: Persona Axis
-status: todo
+status: summarized
 track: safety
 url: https://arxiv.org/pdf/2601.10387
 added: 2026-12-20
+read_on: 2026-12-21
 ---
 
 

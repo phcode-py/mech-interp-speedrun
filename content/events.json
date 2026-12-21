@@ -1,5 +1,11 @@
 [
   {
+    "at": "2026-12-21T08:25:22.748Z",
+    "ref": "papers/persona-axis",
+    "text": "Summarized “Persona Axis”",
+    "status": "summarized"
+  },
+  {
     "at": "2026-12-20T15:14:21.999Z",
     "ref": "papers/circuit-tracing",
     "text": "Summarized “Circuit Tracing: Revealing Computational Graphs in Language Models”",
