@@ -13,4 +13,6 @@ they collected the post-MLP residual stream activation of all response tokens an
 negatively-elicited response activation from the mean positively-elicited activation to obtain our trait
 vectors. Then they standardized these role vectors by subtracting the mean vector across roles and ran PCA on them
 (n = 377 to 463, depending on the model) to find the main axes of persona variation when the model
-expresses different characteristics.
+expresses different characteristics. 
+
+They interpret by saying: High PC means high cos-sim with that vector.
