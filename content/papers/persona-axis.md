@@ -8,7 +8,7 @@ read_on: 2026-12-21
 ---
 
 Method: 
-The Generated 240 persona prompts ( Then,
+The Generated 240 persona prompts (in pairs, does exhibi Then,
 we collected the post-MLP residual stream activation of all response tokens and subtracted the mean
 negatively-elicited response activation from the mean positively-elicited activation to obtain our trait
 vectors. Similarly to the role space discussed in the main body of this paper, we ran PCA on these
