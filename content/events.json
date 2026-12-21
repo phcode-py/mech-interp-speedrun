@@ -1,5 +1,10 @@
 [
   {
+    "at": "2026-12-21T18:49:23.961Z",
+    "ref": "papers/tracr-compiled-transformers-as-a-laboratory-for-interpretability",
+    "text": "Added paper “Tracr: Compiled Transformers as a Laboratory for Interpretability”"
+  },
+  {
     "at": "2026-12-21T08:25:22.748Z",
     "ref": "papers/persona-axis",
     "text": "Summarized “Persona Axis”",

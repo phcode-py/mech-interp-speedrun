@@ -65,8 +65,9 @@
   "2026-12-21": {
     "words": 124,
     "docs": [
-      "papers/persona-axis"
+      "papers/persona-axis",
+      "papers/tracr-compiled-transformers-as-a-laboratory-for-interpretability"
     ],
-    "events": 1
+    "events": 2
   }
 }
