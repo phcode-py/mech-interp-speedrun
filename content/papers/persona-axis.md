@@ -8,4 +8,4 @@ read_on: 2026-12-21
 ---
 
 Method: 
-The
+The Generated a multitudes of prompts and observed the
