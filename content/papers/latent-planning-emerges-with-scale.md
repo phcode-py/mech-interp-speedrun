@@ -16,4 +16,4 @@ planning-relevant if is active at the last position of the input (is), and it ei
 
 So "say an" is NOT a planning feature because it doesnt upweight "accountant" (= it is a mulit-use token), rather its "planned for", while the "accounting" feature IS a planning feature because it has up-weighs "accountant" ( = it is a specific token)
 
-One might think that the "accounting" feature itself causes the "an" token to be predicted (in the sense that "an accountant" is one multi-token word) This would be not plausible because "say an" would then be a somewhat useless mechanism. Ie. planning
+One might think that the "accounting" feature itself causes the "an" token to be predicted (in the sense that "an accountant" is one multi-token word) This would be not plausible because "say an" would then be a somewhat useless mechanism. Ie. planning features would not be "real" if they had a first-order effect on the planned for
