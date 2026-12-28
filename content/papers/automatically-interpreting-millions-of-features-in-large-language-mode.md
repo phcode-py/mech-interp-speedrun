@@ -20,4 +20,4 @@ We define an output feature as a feature that causes a property of the model’s
 
 The paper say (and this is backed up by [[SAEs Are Good for Steering – If You Select the Right Features]]) that output features are more relevant for steering purposes.
 
-?? the distinction seems to much focused on the subject rather than the object? Can such a distinction survive a more functin
+?? the distinction seems to much focused on the subject rather than the object? Can such a distinction survive a more functional perspective?
