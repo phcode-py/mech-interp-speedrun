@@ -69,5 +69,12 @@
       "papers/tracr-compiled-transformers-as-a-laboratory-for-interpretability"
     ],
     "events": 2
+  },
+  "2026-12-28": {
+    "words": 0,
+    "docs": [
+      "papers/automatically-interpreting-millions-of-features-in-large-language-mode"
+    ],
+    "events": 2
   }
 }
