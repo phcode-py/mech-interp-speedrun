@@ -16,4 +16,6 @@ closely related to what the model will output. For example,
 we find a feature whose activation causes the model to
 output words associated with reputation but does not have a
 simple interpretation in terms of inputs.
-We define an output feature as a feature that causes a property of the model’s output that can be easily explained in natural language.
+We define an output feature as a feature that causes a property of the model’s output that can be easily explained in natural language. 
+
+The paper hypothesi
