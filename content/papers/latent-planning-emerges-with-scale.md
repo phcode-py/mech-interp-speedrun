@@ -7,4 +7,4 @@ added: 2026-12-28
 read_on: 2026-12-28
 ---
 
-In this paper they provide an explaination for the "say a/an" latent. They show that this latent is used for
+In this paper they provide an explaination for the "say a/an" latent. They show that this latent is used for backward planning
