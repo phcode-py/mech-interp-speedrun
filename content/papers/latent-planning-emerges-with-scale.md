@@ -13,4 +13,6 @@ Using per-layer MLP transcoders and attribution techniques like in [[Circuit Tra
 
 They define: a feature is considered
 planning-relevant if is active at the last position of the input (is), and it either upweights the planned
-word (or a prefix thereof), or contains it in 5 out of 10 of its top-activating texts.
+word (or a prefix thereof), or contains it in 5 out of 10 of its top-activating texts. 
+
+So
