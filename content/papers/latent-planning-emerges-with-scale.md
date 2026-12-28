@@ -16,4 +16,4 @@ planning-relevant if is active at the last position of the input (is), and it ei
 
 So "say an" is NOT a planning feature because it doesnt upweight "accountant" (= it is a mulit-use token), rather its "planned for", while the "accounting" feature IS a planning feature because it has up-weighs "accountant" ( = it is a specific token)
 
-It could
+It could be the case that
