@@ -12,4 +12,4 @@ features can play: input features, which capture
 patterns within the model’s input, and output features, whose main role is to directly influence the
 tokens the model generates. To find them, we propose input scores and output scores. (this is an extension of [[Automatically Interpreting Millions of Features in Large Language Models]]) 
 
-They find a way to automatically detect these features (input and output scores) and they show that input features are worse for steering than output features. They further show, that given the scores there is no
+They find a way to automatically detect these features (input and output scores) and they show that input features are worse for steering than output features. They further show, that given the scores there is no real overlap between the two classes
