@@ -18,4 +18,4 @@ output words associated with reputation but does not have a
 simple interpretation in terms of inputs.
 We define an output feature as a feature that causes a property of the model’s output that can be easily explained in natural language. 
 
-The paper hypothesizes (and this is somewhat backed up by
+The paper hypothesizes (and this is somewhat backed up byv
