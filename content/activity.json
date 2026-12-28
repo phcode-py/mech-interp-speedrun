@@ -73,8 +73,9 @@
   "2026-12-28": {
     "words": 129,
     "docs": [
-      "papers/automatically-interpreting-millions-of-features-in-large-language-mode"
+      "papers/automatically-interpreting-millions-of-features-in-large-language-mode",
+      "papers/saes-are-good-for-steering-if-you-select-the-right-features"
     ],
-    "events": 2
+    "events": 4
   }
 }
