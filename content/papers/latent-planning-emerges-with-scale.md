@@ -15,3 +15,5 @@ They define: a feature is considered
 planning-relevant if is active at the last position of the input (is), and it either upweights (in the sense of logit-lense) the planned word (or a prefix thereof), or contains it in 5 out of 10 of its top-activating texts. 
 
 So "say an" is NOT a planning feature because it doesnt upweight "accountant" (= it is a mulit-use token), rather its "planned for", while the "accounting" feature IS a planning feature because it has up-weighs "accountant" ( = it is a specific token)
+
+It
