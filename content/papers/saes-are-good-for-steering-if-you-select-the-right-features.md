@@ -12,4 +12,4 @@ features can play: input features, which capture
 patterns within the model’s input, and output features, whose main role is to directly influence the
 tokens the model generates. To find them, we propose input scores and output scores. (this is an extension of [[Automatically Interpreting Millions of Features in Large Language Models]]) 
 
-They find a way to automatically detect these features (
+They find a way to automatically detect these features (input and output scores) and they
