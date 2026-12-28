@@ -14,4 +14,4 @@ Using per-layer MLP transcoders and attribution techniques like in [[Circuit Tra
 They define: a feature is considered
 planning-relevant if is active at the last position of the input (is), and it either upweights (in the sense of logit-lense) the planned word (or a prefix thereof), or contains it in 5 out of 10 of its top-activating texts. 
 
-So "say an" is NOT a planning feature, rather its "planned for", while the "accounting" feature IS a planning feature because it has upw
+So "say an" is NOT a planning feature, rather its "planned for", while the "accounting" feature IS a planning feature because it has upweights "accountant"
