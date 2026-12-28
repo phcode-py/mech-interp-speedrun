@@ -74,8 +74,9 @@
     "words": 278,
     "docs": [
       "papers/automatically-interpreting-millions-of-features-in-large-language-mode",
-      "papers/saes-are-good-for-steering-if-you-select-the-right-features"
+      "papers/saes-are-good-for-steering-if-you-select-the-right-features",
+      "papers/latent-planning-emerges-with-scale"
     ],
-    "events": 4
+    "events": 6
   }
 }

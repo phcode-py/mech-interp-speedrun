@@ -1,5 +1,16 @@
 [
   {
+    "at": "2026-12-28T08:43:51.058Z",
+    "ref": "papers/latent-planning-emerges-with-scale",
+    "text": "Summarized “Latent Planning emerges with Scale”",
+    "status": "summarized"
+  },
+  {
+    "at": "2026-12-28T08:43:49.174Z",
+    "ref": "papers/latent-planning-emerges-with-scale",
+    "text": "Added paper “Latent Planning emerges with Scale”"
+  },
+  {
     "at": "2026-12-28T08:37:18.160Z",
     "ref": "papers/saes-are-good-for-steering-if-you-select-the-right-features",
     "text": "Summarized “SAEs Are Good for Steering – If You Select the Right Features”",

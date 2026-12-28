@@ -1,0 +1,10 @@
+---
+title: Latent Planning emerges with Scale
+status: summarized
+track: circuits
+url: https://proceedings.iclr.cc/paper_files/paper/2026/file/1e88850d283305af8cba1ec8ed2f4cae-Paper-Conference.pdf
+added: 2026-12-28
+read_on: 2026-12-28
+---
+
+
