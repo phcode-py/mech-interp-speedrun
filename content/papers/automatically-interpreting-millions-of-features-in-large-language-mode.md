@@ -18,4 +18,6 @@ output words associated with reputation but does not have a
 simple interpretation in terms of inputs.
 We define an output feature as a feature that causes a property of the model’s output that can be easily explained in natural language. 
 
-The paper say (and this is backed up by [[SAEs Are Good for Steering – If You Select the Right Features]]) that output
+The paper say (and this is backed up by [[SAEs Are Good for Steering – If You Select the Right Features]]) that output features are more relevant for steering purposes.
+
+?? I
