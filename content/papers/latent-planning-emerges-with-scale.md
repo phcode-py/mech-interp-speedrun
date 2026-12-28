@@ -8,3 +8,5 @@ read_on: 2026-12-28
 ---
 
 In this paper they provide an explanation for the "say a/an" latent. They show that this latent is used for backward planning (ie if the model wants to say "accountant", activating the "say an" feature even before counts as a "planning" step that licenses the actual goal of saying "accountant)
+
+Using
